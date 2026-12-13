@@ -1,7 +1,42 @@
-instance/
+
+# Environment variables and secrets
 .env
-__pycache__/
-*.pyc
+.env.*
+!.env.example
+
+# Python virtual environments
 .venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing and coverage
 .pytest_cache/
+.coverage
+htmlcov/
+
+# Local application data
+backend/instance/
+instance/
 *.db
+*.sqlite
+*.sqlite3
+
+# Uploaded documents
+uploads/
+backend/uploads/
+
+# Logs
+*.log
+
+# Editor and IDE files
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db

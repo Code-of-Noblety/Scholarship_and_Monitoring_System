@@ -1,17 +1,4 @@
--- =====================================================================
---  Scholarship and Monitoring System  -  MySQL 8.0+ schema
---
---  How to use:   mysql -u root -p < database/schema.sql
---  Design notes: see database/README.md (ERD + normalization notes)
---
---  Rules followed
---    * Every table has a single-column surrogate primary key.
---    * Admin-managed lists (roles, courses, document types, payment
---      methods) are lookup tables, so values are never typed twice.
---    * Fixed workflow states (Pending / Approved ...) use ENUM.
---    * Derived data is NOT stored (e.g. GPA eligibility is calculated).
---    * Uploaded files live on disk; the database stores only metadata.
--- =====================================================================
+
 
 CREATE DATABASE IF NOT EXISTS scholarship_db
     CHARACTER SET utf8mb4
