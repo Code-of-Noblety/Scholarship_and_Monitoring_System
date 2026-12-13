@@ -1,0 +1,138 @@
+erDiagram
+    roles ||--o{ users : "has"
+    users ||--o| students : "is a"
+    courses ||--o{ students : "enrolled in"
+    students ||--o{ academic_records : "has"
+    academic_terms ||--o{ academic_records : "for term"
+    students ||--o{ student_documents : "owns"
+    document_types ||--o{ student_documents : "type of"
+    scholarship_programs ||--o{ program_requirements : "requires"
+    document_types ||--o{ program_requirements : "required by"
+    students ||--o{ applications : "submits"
+    scholarship_programs ||--o{ applications : "receives"
+    applications ||--o{ disbursements : "paid by"
+    payment_methods ||--o{ disbursements : "paid via"
+    students ||--o{ profile_change_requests : "requests"
+    users ||--o{ audit_logs : "performs"
+
+    roles {
+        tinyint role_id PK
+        varchar role_name UK
+    }
+    users {
+        int user_id PK
+        tinyint role_id FK
+        varchar username UK
+        varchar password_hash
+        boolean is_active
+        datetime created_at
+        datetime last_login_at
+    }
+    courses {
+        smallint course_id PK
+        varchar course_name UK
+        boolean is_active
+    }
+    students {
+        int student_id PK
+        int user_id FK,UK
+        varchar student_number UK
+        varchar full_name
+        smallint course_id FK
+        tinyint year_level
+        varchar email UK
+        varchar contact_number
+        enum status
+        datetime created_at
+    }
+    academic_terms {
+        smallint term_id PK
+        char school_year UK
+        enum semester UK
+    }
+    academic_records {
+        int record_id PK
+        int student_id FK
+        smallint term_id FK
+        decimal gpa
+        varchar remarks
+        int recorded_by FK
+        datetime recorded_at
+    }
+    document_types {
+        tinyint document_type_id PK
+        varchar type_name UK
+    }
+    scholarship_programs {
+        smallint program_id PK
+        varchar program_name UK
+        varchar description
+        decimal min_gpa
+        enum status
+        datetime created_at
+    }
+    program_requirements {
+        smallint program_id PK,FK
+        tinyint document_type_id PK,FK
+    }
+    student_documents {
+        int document_id PK
+        int student_id FK
+        tinyint document_type_id FK
+        varchar original_filename
+        varchar stored_filename UK
+        varchar mime_type
+        int file_size
+        datetime uploaded_at
+        enum verification_status
+        varchar remarks
+        int verified_by FK
+        datetime verified_at
+    }
+    applications {
+        int application_id PK
+        int student_id FK
+        smallint program_id FK
+        enum status
+        datetime applied_at
+        varchar admin_remarks
+        int reviewed_by FK
+        datetime reviewed_at
+    }
+    payment_methods {
+        tinyint payment_method_id PK
+        varchar method_name UK
+    }
+    disbursements {
+        int disbursement_id PK
+        int application_id FK
+        tinyint payment_method_id FK
+        decimal amount
+        varchar reference_number UK
+        date release_date
+        enum status
+        int processed_by FK
+        datetime created_at
+    }
+    profile_change_requests {
+        int request_id PK
+        int student_id FK
+        enum field_name
+        varchar old_value
+        varchar new_value
+        varchar reason
+        enum status
+        varchar admin_note
+        int reviewed_by FK
+        datetime requested_at
+        datetime reviewed_at
+    }
+    audit_logs {
+        bigint audit_id PK
+        int user_id FK
+        varchar action
+        varchar entity_type
+        int entity_id
+        varchar details
+        datetime created_at
+    }

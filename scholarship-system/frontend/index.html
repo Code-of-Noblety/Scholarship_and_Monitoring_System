@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarship and Monitoring System</title>
+    <link rel="icon" type="image/png" href="assets/cvsu-logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script type="module" src="js/main.js"></script>
+</head>
+
+<body>
+
+<!-- SIGN IN -->
+<section id="loginPage" class="login-page">
+    <div class="login-card">
+        <h2>Sign In</h2>
+        <p>Welcome! Sign in to access your portal.</p>
+
+        <form id="loginForm">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter username"
+                autocomplete="username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter password"
+                autocomplete="current-password" required>
+
+            <label class="check-label">
+                <input type="checkbox" id="showPassword">
+                Show password
+            </label>
+
+            <button type="submit" class="primary-btn">Sign In</button>
+            <p id="loginError" class="error" role="alert"></p>
+        </form>
+
+        <button class="text-btn" data-action="auth:forgot">Forgot Password?</button>
+
+
+        <p class="account-text">
+            Don't have an account?
+            <button class="text-btn" data-action="auth:show-register">Create Account</button>
+        </p>
+    </div>
+</section>
+
+<!-- CREATE ACCOUNT -->
+<section id="registerPage" class="register-page hidden">
+    <div class="register-card">
+        <h2>Create Applicant Account</h2>
+        <p>Enter your student information.</p>
+
+        <form id="registerForm">
+            <div class="form-grid">
+                <div>
+                    <label for="regName">Full Name</label>
+                    <input id="regName" name="full_name" required>
+                </div>
+                <div>
+                    <label for="regStudentNumber">Student Number</label>
+                    <input id="regStudentNumber" name="student_number" required>
+                </div>
+                <div>
+                    <label for="regCourse">Course</label>
+                    <select id="regCourse" name="course_id" required></select>
+                </div>
+                <div>
+                    <label for="regYear">Year Level</label>
+                    <select id="regYear" name="year_level">
+                        <option value="1">1st Year</option>
+                        <option value="2">2nd Year</option>
+                        <option value="3">3rd Year</option>
+                        <option value="4">4th Year</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail" name="email" required>
+                </div>
+                <div>
+                    <label for="regContact">Contact Number</label>
+                    <input type="tel" id="regContact" name="contact_number" required>
+                </div>
+                <div>
+                    <label for="regUsername">Username</label>
+                    <input id="regUsername" name="username" autocomplete="username" required>
+                </div>
+                <div>
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" name="password"
+                        minlength="8" autocomplete="new-password" required>
+                    <small class="hint">At least 8 characters.</small>
+                </div>
+                <div>
+                    <label for="regConfirm">Confirm Password</label>
+                    <input type="password" id="regConfirm" minlength="8"
+                        autocomplete="new-password" required>
+                </div>
+            </div>
+
+            <button class="primary-btn" type="submit">Create Account</button>
+            <p id="registerError" class="error" role="alert"></p>
+        </form>
+
+        <button class="text-btn" data-action="auth:show-login">Back to Sign In</button>
+    </div>
+</section>
+
+<!-- MAIN PORTAL -->
+<section id="portalPage" class="portal hidden">
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-logo">
+            <img src="assets/cvsu-logo.png" alt="Cavite State University logo">
+            <span>Scholarship Portal</span>
+        </div>
+
+        <p id="portalRole" class="portal-role"></p>
+        <nav id="navigation" aria-label="Main"></nav>
+
+        <button class="logout-btn" data-action="auth:logout">⇥ Logout</button>
+    </aside>
+
+    <div class="main-area">
+        <header class="topbar">
+            <button class="menu-btn" data-action="layout:toggle-sidebar"
+                aria-label="Open menu">☰</button>
+
+            <h3 id="pageTitle">Dashboard</h3>
+
+            <div class="user-info">
+                <div class="avatar" id="avatar">U</div>
+                <div>
+                    <strong id="displayName"></strong>
+                    <small id="displayRole"></small>
+                </div>
+            </div>
+        </header>
+
+        <main id="content"></main>
+
+        <footer>Scholarship and Monitoring System</footer>
+    </div>
+</section>
+
+<!-- MODAL (filled in by js/components/modal.js) -->
+<div id="modal" class="modal hidden">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="close-btn" data-action="modal:close" aria-label="Close">×</button>
+        <h2 id="modalTitle"></h2>
+
+        <form id="modalForm">
+            <div id="modalBody"></div>
+            <p id="modalError" class="error" role="alert"></p>
+            <button id="modalSubmit" class="primary-btn" type="submit">Save</button>
+        </form>
+    </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+</body>
+</html>
