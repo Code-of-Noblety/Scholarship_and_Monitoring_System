@@ -15,6 +15,7 @@ SEMESTERS = ("1st Semester", "2nd Semester", "Summer")
 OPEN_STATUSES = ("Submitted", "Under Review")
 
 # Profile fields a locked student may ask an administrator to change.
-REQUESTABLE_FIELDS = ("full_name", "course_id", "year_level")
+NAME_FIELDS = ("first_name", "middle_name", "last_name")
+REQUESTABLE_FIELDS = NAME_FIELDS + ("course_id", "year_level")
 
 YEAR_LEVELS = (1, 2, 3, 4)

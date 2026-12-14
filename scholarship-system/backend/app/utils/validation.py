@@ -105,3 +105,11 @@ def iso_date(data, key, label, required=True):
         return date.fromisoformat(str(value))
     except ValueError:
         raise ApiError(f"{label} must be a date like 2026-12-31.")
+
+def person_name(data):
+    """(first, middle or None, last) from a request body."""
+    return (
+        text(data, "first_name", "First name", 50),
+        text(data, "middle_name", "Middle name", 50, required=False),
+        text(data, "last_name", "Last name", 50),
+    )

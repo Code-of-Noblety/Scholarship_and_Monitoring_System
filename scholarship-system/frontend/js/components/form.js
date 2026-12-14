@@ -4,6 +4,7 @@ import { esc } from "../utils/dom.js";
 
 const attributes = extra =>
     Object.entries(extra)
+        .filter(([, value]) => value !== false)
         .map(([key, value]) => (value === true ? key : `${key}="${esc(value)}"`))
         .join(" ");
 

@@ -21,7 +21,10 @@ class Student(db.Model):
         db.Integer, db.ForeignKey("users.user_id"), nullable=False, unique=True
     )
     student_number = db.Column(db.String(20), nullable=False, unique=True)
-    full_name = db.Column(db.String(100), nullable=False)
+    # full_name = db.Column(db.String(100), nullable=False)
+    first_name = db.Column(db.String(50), nullable=False)
+    middle_name = db.Column(db.String(50), nullable=True)
+    last_name = db.Column(db.String(50), nullable=False)
     course_id = db.Column(
         db.Integer, db.ForeignKey("courses.course_id"), nullable=False
     )
@@ -34,10 +37,19 @@ class Student(db.Model):
     user = db.relationship("User", back_populates="student")
     course = db.relationship("Course")
 
+    @property
+    def full_name(self):
+        """Built from the three name columns. Never stored twice."""
+        parts = (self.first_name, self.middle_name, self.last_name)
+        return " ".join(p for p in parts if p)
+
     def to_dict(self):
         return {
             "id": self.id,
             "student_number": self.student_number,
+            "first_name": self.first_name,
+            "middle_name": self.middle_name,
+            "last_name": self.last_name,
             "full_name": self.full_name,
             "course": self.course.to_dict(),
             "year_level": self.year_level,
@@ -45,6 +57,18 @@ class Student(db.Model):
             "contact_number": self.contact_number,
             "status": self.status,
         }
+
+    # def to_dict(self):
+    #     return {
+    #         "id": self.id,
+    #         "student_number": self.student_number,
+    #         "full_name": self.full_name,
+    #         "course": self.course.to_dict(),
+    #         "year_level": self.year_level,
+    #         "email": self.email,
+    #         "contact_number": self.contact_number,
+    #         "status": self.status,
+    #     }
 
 
 class ProfileChangeRequest(db.Model):

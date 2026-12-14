@@ -4,6 +4,10 @@ import { state, isAdmin, myStudent } from "./state.js";
 import { renderNavigation, showPage } from "./router.js";
 import { $ } from "../utils/dom.js";
 
+export function showName() {
+    const user = state.user;
+    $("displayName").textContent = isAdmin() ? user.username : myStudent()?.full_name || user.username;
+}
 export function showPortal(user) {
     state.user = user;
 

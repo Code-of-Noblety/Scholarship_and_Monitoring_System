@@ -71,7 +71,7 @@ def seed_demo_data():
         user.set_password("Student2026!")
         db.session.add(user)
         db.session.add(Student(
-            user=user, student_number="2026-0001", full_name="Juan Dela Cruz",
+            user=user, student_number="202612348", first_name="Super-Saiyan", last_name="Gantala",
             course=Course.query.filter_by(name="BS in Information Technology").one(),
             year_level=1, email="student@example.com", contact_number="09123456789",
         ))

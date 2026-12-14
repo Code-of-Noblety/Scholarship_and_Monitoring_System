@@ -13,7 +13,11 @@ import { esc, $ } from "../utils/dom.js";
 let students = [];
 let pending = [];
 
-const FIELD_LABELS = { full_name: "Full name", course_id: "Course", year_level: "Year level" };
+// const FIELD_LABELS = { full_name: "Full name", course_id: "Course", year_level: "Year level" };
+const FIELD_LABELS = {
+    full_name: "Full name", first_name: "First name", middle_name: "Middle name",
+    last_name: "Last name", course_id: "Course", year_level: "Year level",
+};
 
 function requestsPanel() {
     if (!pending.length) return "";
@@ -73,7 +77,10 @@ onAction("student:edit", button => {
             <div class="form-grid">
                 ${field("Student Number", "student_number", s.student_number, "text",
                     s.locked ? { required: true, readonly: true } : { required: true })}
-                ${field("Full Name", "full_name", s.full_name)}
+          
+                 ${field("First Name", "first_name", s.first_name)}
+                ${field("Middle Name (optional)", "middle_name", s.middle_name ?? "", "text", { required: false })}
+                ${field("Last Name", "last_name", s.last_name)}
                 ${selectField("Course", "course_id", state.lookups.courses.map(c => [c.id, c.name]), s.course.id)}
                 ${selectField("Year Level", "year_level", state.lookups.year_levels, s.year_level)}
                 ${selectField("Status", "status", ["Active", "Inactive", "On LOA"], s.status)}

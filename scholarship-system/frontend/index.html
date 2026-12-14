@@ -63,8 +63,16 @@
         <form id="registerForm">
             <div class="form-grid">
                 <div>
-                    <label for="regName">Full Name</label>
-                    <input id="regName" name="full_name" required>
+                    <label for="regFirst">First Name</label>
+                    <input id="regFirst" name="first_name" maxlength="50" required>
+                </div>
+                <div>
+                    <label for="regMiddle">Middle Name <small>(optional)</small></label>
+                    <input id="regMiddle" name="middle_name" maxlength="50">
+                </div>
+                <div>
+                    <label for="regLast">Last Name</label>
+                    <input id="regLast" name="last_name" maxlength="50" required>
                 </div>
                 <div>
                     <label for="regStudentNumber">Student Number</label>
